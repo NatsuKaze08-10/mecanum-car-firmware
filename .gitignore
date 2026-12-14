@@ -1,0 +1,15 @@
+﻿# Arduino / PlatformIO build outputs
+.build/
+.pio/
+.pioenvs/
+.vscode/
+build/
+*.bin
+*.hex
+*.elf
+*.o
+*.a
+*.d
+*.map
+*.tmp
+*.log
