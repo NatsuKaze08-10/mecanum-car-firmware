@@ -450,26 +450,42 @@ const char PAGE[] PROGMEM = R"rawliteral(
 void initMotor(const Motor& motor) {
   pinMode(motor.in1, OUTPUT);
   pinMode(motor.in2, OUTPUT);
+  pinMode(motor.pwm, OUTPUT);
   digitalWrite(motor.in1, LOW);
   digitalWrite(motor.in2, LOW);
-  ledcAttach(motor.pwm, MOTOR_PWM_FREQ, MOTOR_PWM_RES);
+  bool attached = ledcAttach(motor.pwm, MOTOR_PWM_FREQ, MOTOR_PWM_RES);
+  if (!attached) {
+    Serial.print("LEDC attach failed on GPIO");
+    Serial.println(motor.pwm);
+  }
   ledcWrite(motor.pwm, 0);
+}
+
+void writeDirection(const Motor& motor, bool forward) {
+  // Always drive the low side first so IN1/IN2 can never stay both HIGH.
+  if (forward) {
+    digitalWrite(motor.in2, LOW);
+    digitalWrite(motor.in1, HIGH);
+  } else {
+    digitalWrite(motor.in1, LOW);
+    digitalWrite(motor.in2, HIGH);
+  }
 }
 
 void setMotor(const Motor& motor, float value) {
   value = constrain(value, -1.0f, 1.0f);
   int duty = (int)(fabsf(value) * MAX_WHEEL_DUTY * speedScale + 0.5f);
+
   if (duty < 4) {
+    ledcWrite(motor.pwm, 0);
     digitalWrite(motor.in1, LOW);
     digitalWrite(motor.in2, LOW);
-    ledcWrite(motor.pwm, 0);
     return;
   }
 
   bool forward = value > 0.0f;
   if (motor.invert) forward = !forward;
-  digitalWrite(motor.in1, forward ? HIGH : LOW);
-  digitalWrite(motor.in2, forward ? LOW : HIGH);
+  writeDirection(motor, forward);
   ledcWrite(motor.pwm, duty);
 }
 
@@ -548,6 +564,7 @@ void handleStatus() {
   server.send(200, "application/json", json);
 }
 
+
 void handleStop() {
   targetForward = 0.0f;
   targetRight = 0.0f;
@@ -597,4 +614,3 @@ void loop() {
   if (millis() - lastCommandMs > CMD_TIMEOUT_MS) stopAll();
   delay(LOOP_DELAY_MS);
 }
-
