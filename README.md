@@ -1,4 +1,4 @@
-﻿# 机甲杯机器人电控代码
+# 机甲杯机器人电控代码
 
 本仓库用于机甲杯机器人电控代码的 Git 版本管理。当前版本为**中期考核无编码器版**。
 
@@ -7,7 +7,8 @@
 | 目录 | 说明 |
 |---|---|
 | `wheel_web_remote/` | 4WD 80mm 麦轮 + 2×TB6612 + 35KG 舵机，ESP32-S3 手机网页遥控主工程 |
-| `arm_web_remote/` | 双机械臂舵机网页控制工程 |
+| `wheel_ao_complementary/` | 4WD 麦轮安全版：ESP32-S3 MCPWM 硬件互补输出，AO1/AO2、BO1/BO2 始终反相 |
+| `arm_web_remote/` | 双机械臂 10 路独立舵机网页控制工程 |
 | `serial_motor_test/` | 单个电机方向、串口调试测试 |
 | `wheel_web_remote_serial_debug/` | 带串口调试信息的麦轮网页遥控版本 |
 
@@ -39,9 +40,13 @@ USB CDC On Boot: Enabled
 Upload Speed: 921600
 ```
 
-## Git 说明
+## Git 版本管理
 
 - 默认分支：`main`
+- 功能开发分支：`feature/wheel-safety`（已合并到 `main`）
+- 里程碑标签：`v1.0-midterm`
+- 远端仓库：`origin`
+- 本地裸仓库地址：`D:/Arduino/git-remotes/jijiabei_control.git`
 - `.build/`、`.pio/`、`*.bin`、`*.hex` 等编译产物已通过 `.gitignore` 排除
 - 每完成一个可测试功能就提交一次，例如：
 
@@ -50,6 +55,17 @@ feat: 完成四轮网页遥控
 feat: 加入 35KG 舵机角度控制
 fix: 调整麦轮方向
 docs: 更新舵机接线说明
+```
+
+常用检查命令：
+
+```powershell
+git status --short --branch
+git log --oneline --decorate --graph --all
+git branch -vv
+git remote -v
+git tag -n
+git ls-remote origin
 ```
 
 ## 后续升级
