@@ -13,3 +13,8 @@ build/
 *.map
 *.tmp
 *.log
+# Python tool cache
+__pycache__/
+*.pyc
+# Keep the two prebuilt submission images in Git
+!prebuilt/*.bin
