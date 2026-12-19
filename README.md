@@ -3,7 +3,7 @@
 > 用途：把麦轮车的电控固件完整交接给下一位开发者 / AI。
 > 整理时间：2026-12-19 ｜ 基线固件：`wheel_v2`（已实车确认可驱动） ｜ 升级固件：`wheel_v3`（iBUS + 双向串口，已编译）
 > 2026-12-17 晚已完成实车联调并确认车辆可以正常移动，硬件故障已经排除。接线安全提醒仍见第 6 节。
-> Git 存档：旧版 5 个提交与 `v1.0-midterm` 标签原样保留，并追加本次中期提交的 3 个提交。
+> Git 存档：旧版 5 个提交与 `v1.0-midterm` 标签原样保留，并追加本次 3 个程序提交与仓库地址说明提交，当前共 9 个提交。
 
 ---
 
@@ -213,18 +213,16 @@ export ARDUINO_DIRECTORIES_DATA="D:/APP/workbuddy/2026-10-07-20-09-59/esp32_burn
 
 ## 7. Git 版本管理
 
-- 默认分支：`main`
-- 历史功能分支：`feature/wheel-safety`（已合并到 `main`）
+- 远端仓库：<https://github.com/NatsuKaze08-10/mecanum-car-firmware>
+- 默认分支：`main`，当前共 9 个提交，已与 `origin/main` 同步
+- 历史功能分支：`feature/wheel-safety`（已合并到 `main` 并推送到远端）
 - 里程碑标签：`v1.0-midterm`（旧版 5 个提交的历史存档）
-- 本次新增 3 个提交：分别加入 `wheel_v2`、`wheel_v3`、`serial_demo.py` 及配套文档/镜像
+- 本次提交：在旧版 5 个提交后加入 `wheel_v2`、`wheel_v3`、`serial_demo.py` 及配套文档/镜像，并补充仓库地址说明
 - 旧版工程目录与 `.git` 历史完整保留，可用 `git log --all --graph --decorate --oneline` 查看
 - `prebuilt/*.bin` 作为中期提交的预编译镜像显式纳入版本管理；其余 Arduino/PlatformIO 编译产物仍由 `.gitignore` 忽略
-- 最终远端仓库使用公开 GitHub/Gitee 地址；推送到远端时使用：
 
 ```bash
-git push -u origin main
-git push origin feature/wheel-safety
-git push --tags
+git clone https://github.com/NatsuKaze08-10/mecanum-car-firmware.git
 ```
 
 ## 8. 交接提醒与旧版归档
